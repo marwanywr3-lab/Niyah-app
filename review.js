@@ -66,7 +66,7 @@
       timer = setTimeout(() => {
         fired = true;
         navigator.vibrate?.(20);
-        openPicker(g.dataset.vk, +g.closest('.mushaf-page').dataset.page);
+        touchAyah(g);
       }, 500);
     });
     stage.addEventListener('pointermove', (e) => {
@@ -83,34 +83,64 @@
       fired = false;
     }, true);
     stage.addEventListener('contextmenu', (e) => e.preventDefault());
+    // أثناء التحديد: اللمسة على آية تحددها، ولا تقلب الصفحة ولا تخفي الأدوات
+    document.addEventListener('click', (e) => {
+      if (!sel || e.defaultPrevented || !e.target.closest('#stage')) return;
+      const g = wordAt(e.clientX, e.clientY);
+      if (g) touchAyah(g);
+      if (g || e.target.closest('#spread')) { e.stopPropagation(); e.preventDefault(); }
+    }, true);
+    $('#sel-go').addEventListener('click', openPicker);
+    $('#sel-page').addEventListener('click', pickPage);
+    $('#sel-cancel').addEventListener('click', endSelect);
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') endSelect(); });
   }
 
-  // ---------- نافذة التحديد ----------
+  // ---------- التحديد على المصحف ----------
+  // lo و hi: أول وآخر آية محددة، مع صفحة كل واحدة
+  let sel = null;
+  const ayahCount = (from, to) => {
+    const [s1, a1] = from.split(':').map(Number);
+    const [s2, a2] = to.split(':').map(Number);
+    let n = a2 - a1 + 1;
+    for (let s = s1; s < s2; s++) n += chapter(s)?.verses_count || 0;
+    return n;
+  };
+  function paintSel() {
+    document.querySelectorAll('#spread .g[data-vk]').forEach((g) =>
+      g.classList.toggle('sel', !!sel && C.covers({ from: sel.lo.vk, to: sel.hi.vk }, g.dataset.vk)));
+    $('#selbar').hidden = !sel;
+    document.body.classList.toggle('selecting', !!sel);
+    if (!sel) return;
+    const n = ayahCount(sel.lo.vk, sel.hi.vk);
+    $('#sel-count').textContent = n === 1 ? 'المس آية ثانية لتحديد أكثر' : n === 2 ? 'آيتان' : `${ar(n)} ${n <= 10 ? 'آيات' : 'آية'}`;
+  }
+  function endSelect() { sel = null; paintSel(); }
+  // خارج التحديد: يتمدد إليها. داخله: ينتهي عندها
+  function touchAyah(g) {
+    const hit = { vk: g.dataset.vk, page: +g.closest('.mushaf-page').dataset.page };
+    if (!sel) { sel = { lo: hit, hi: hit }; document.body.classList.remove('immersive'); }
+    else if (sel.lo.vk === sel.hi.vk && hit.vk === sel.lo.vk) sel = null;
+    else if (C.ord(hit.vk) < C.ord(sel.lo.vk)) sel.lo = hit;
+    else sel.hi = hit;
+    paintSel();
+  }
+
+  // ---------- نافذة الخيارات ----------
   let pick = null;
-  async function openPicker(vk, page) {
-    const data = await N.getPage(page);
-    const keys = data.lines.flatMap((l) => l.words.map((w) => w.verse_key)).filter(Boolean);
-    pick = { vk, page, mode: 'one', from: vk, to: vk, pageFrom: keys[0], pageTo: keys[keys.length - 1] };
+  function openPicker() {
+    pick = { from: sel.lo.vk, to: sel.hi.vk, page: sel.lo.page };
     renderPicker();
     N.openSheet('sheet-pick');
   }
-
-  function ayahSelect(key, title) {
-    const [s, a] = pick[key].split(':').map(Number);
-    const sura = el('select', { ariaLabel: `${title}: السورة` },
-      ...N.state.chapters.map((c) => el('option', { value: c.id, textContent: c.name_arabic, selected: c.id === s })));
-    const ayah = el('select', { ariaLabel: `${title}: الآية` });
-    const fill = (sn, cur) => ayah.replaceChildren(...Array.from({ length: chapter(sn).verses_count },
-      (_, i) => el('option', { value: i + 1, textContent: ar(i + 1), selected: i + 1 === cur })));
-    fill(s, a);
-    sura.onchange = () => { fill(+sura.value, 1); pick[key] = `${sura.value}:1`; };
-    ayah.onchange = () => { pick[key] = `${sura.value}:${ayah.value}`; };
-    return el('div', { className: 'pick-range' }, el('span', { textContent: title }), sura, ayah);
+  async function pickPage() {
+    const page = sel.lo.page;
+    const data = await N.getPage(page);
+    const keys = data.lines.flatMap((l) => l.words.map((w) => w.verse_key)).filter(Boolean);
+    pick = { from: keys[0], to: keys[keys.length - 1], page, wholePage: true };
+    renderPicker();
+    N.openSheet('sheet-pick');
   }
-
-  const chosen = () => (pick.mode === 'one' ? { from: pick.vk, to: pick.vk }
-    : pick.mode === 'page' ? { from: pick.pageFrom, to: pick.pageTo, wholePage: true }
-      : { from: pick.from, to: pick.to });
 
   // صفحة بداية المقطع
   async function pageOf(vk) {
@@ -122,45 +152,32 @@
     return ch.pages[0];
   }
 
-  async function apply(color, every) {
-    const sel = chosen();
-    if (C.ord(sel.from) > C.ord(sel.to)) [sel.from, sel.to] = [sel.to, sel.from];
-    let page = pick.page;
-    if (pick.mode === 'range') {
-      try { page = await pageOf(sel.from); } catch (e) { /* بدون نت: نبقى على الصفحة الحالية */ }
-    }
+  function apply(color, every) {
     const db = load();
-    const it = C.mark(db, { ...sel, page }, color, today());
+    const it = C.mark(db, { ...pick }, color, today());
     if (every) C.fix(db, it.id, every, today());
     save(db);
+    endSelect();
     N.closeSheets();
   }
 
   function shareChosen() {
-    const sel = chosen();
-    if (C.ord(sel.from) > C.ord(sel.to)) [sel.from, sel.to] = [sel.to, sel.from];
-    N.share({ ...sel, page: pick.page });
+    const chosen = { ...pick };
+    endSelect();
+    N.share(chosen);
   }
 
   N.pageOf = pageOf;
 
   function renderPicker() {
-    const [s, a] = pick.vk.split(':').map(Number);
-    $('#pick-title').textContent = `${name(s)} · آية ${ar(a)}`;
-    const modes = [['one', 'هذه الآية'], ['range', 'من آية إلى آية'], ['page', 'الوجه كامل']];
-    const hits = load().items.filter((it) => C.covers(it, pick.vk));
+    $('#pick-title').textContent = label(pick);
+    const hits = load().items.filter((it) => C.ord(it.from) <= C.ord(pick.to) && C.ord(it.to) >= C.ord(pick.from));
     const color = (c, sub) => el('button', { type: 'button', className: `pick-color c-${c}`, onclick: () => apply(c) },
       el('i', { className: 'dot' }), el('span', { textContent: COLOR[c] }), el('small', { textContent: sub }));
     $('#pick-body').replaceChildren(
-      el('div', { className: 'seg' }, ...modes.map(([m, t]) => {
-        const b = btn(t, '', () => { pick.mode = m; renderPicker(); });
-        b.setAttribute('aria-pressed', String(pick.mode === m));
-        return b;
-      })),
-      pick.mode === 'range' ? el('div', {}, ayahSelect('from', 'من'), ayahSelect('to', 'إلى')) : '',
       // From Uiverse.io by vinodjangid07 (quiet-turkey-100), MIT — الألوان من هوية نيّة
       el('button', { type: 'button', className: 'share-btn', onclick: shareChosen },
-        el('span', { className: 'share-ico', innerHTML: $('#share-ico').innerHTML }), el('span', { textContent: { one: 'مشاركة الآية', range: 'مشاركة الآيات', page: 'مشاركة الوجه' }[pick.mode] })),
+        el('span', { className: 'share-ico', innerHTML: $('#share-ico').innerHTML }), el('span', { textContent: pick.wholePage ? 'مشاركة الوجه' : pick.from === pick.to ? 'مشاركة الآية' : 'مشاركة الآيات' })),
       color('red', 'يومياً · ٢٠ مراجعة'),
       color('orange', 'يوم بعد يوم · ١٠ مراجعات'),
       color('green', 'علامة فقط'),
@@ -261,8 +278,11 @@
     if (list.length || asks.length) N.openSheet('sheet-review');
   }
 
-  document.addEventListener('nia:rendered', paint);
-  document.addEventListener('nia:sheet', (e) => { if (e.detail === 'sheet-review') render(); });
+  document.addEventListener('nia:rendered', () => { paint(); paintSel(); });
+  document.addEventListener('nia:sheet', (e) => {
+    if (e.detail !== 'sheet-pick') endSelect();
+    if (e.detail === 'sheet-review') render();
+  });
   document.addEventListener('nia:ready', () => {
     bindLongPress();
     $('#import-file').addEventListener('change', (e) => {
