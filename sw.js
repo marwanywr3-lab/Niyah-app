@@ -1,10 +1,14 @@
 // نيّة — خدمة العمل بدون إنترنت
-const VERSION = 'nia-v13';
+const VERSION = 'nia-v14';
 const SHELL = [
   './',
   'index.html',
   'style.css',
   'app.js',
+  'review-core.js',
+  'review.js',
+  'adhkar.js',
+  'data/adhkar.json',
   'manifest.webmanifest',
   'icons/icon.svg',
   'icons/icon-192.png',
@@ -18,7 +22,7 @@ const SHELL = [
 ];
 
 self.addEventListener('install', (e) => {
-  e.waitUntil(caches.open(VERSION).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting()));
+  e.waitUntil(caches.open(VERSION).then((c) => c.addAll(SHELL.map((u) => new Request(u, { cache: 'reload' })))).then(() => self.skipWaiting()));
 });
 
 self.addEventListener('activate', (e) => {

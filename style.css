@@ -357,3 +357,45 @@ body.immersive .bottombar { transform: translateY(160%); }
   animation-delay: calc(var(--i, 0) * 50ms + 90ms);
 }
 
+
+/* ---------- المراجعة والأذكار ---------- */
+.mushaf-page, .zone { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+.g.hl-red { background: rgba(214, 69, 65, .17); }
+.g.hl-orange { background: rgba(230, 140, 30, .20); }
+.g.hl-green { background: rgba(52, 150, 90, .17); }
+.dot { width: 10px; height: 10px; border-radius: 50%; flex: none; display: inline-block; }
+.c-red .dot, .dot.c-red { background: #d64541; }
+.c-orange .dot, .dot.c-orange { background: #e68c1e; }
+.c-green .dot, .dot.c-green { background: #34965a; }
+.body { flex: 1; min-height: 0; overflow: auto; display: flex; flex-direction: column; gap: .6rem; }
+.body > * { flex: none; }
+.body h3 { margin: .6rem 0 0; font-size: 1.05rem; }
+.body p { margin: 0; }
+.card { border: 1px solid var(--line); border-radius: 14px; padding: .6rem .75rem; display: flex; align-items: center; flex-wrap: wrap; gap: .5rem; }
+.rv-open { flex: 1; min-width: 55%; display: grid; grid-template-columns: auto 1fr; column-gap: .5rem; align-items: center; text-align: start; background: none; border: 0; color: var(--ink); padding: 0; font-size: 1.05rem; }
+.rv-open small { grid-column: 2; color: var(--muted); font-size: .85rem; }
+.card.ask { flex-direction: column; align-items: stretch; border-color: var(--ink); }
+.two-btns { display: flex; gap: .5rem; }
+.chip { background: transparent; color: var(--ink); border: 1px solid var(--line); border-radius: 999px; min-height: 40px; min-width: 40px; padding: .3rem .9rem; font-size: .95rem; }
+.chip.solid { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.chips { display: flex; flex-wrap: wrap; gap: .4rem; }
+.body select { font: inherit; color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: 10px; min-height: 40px; padding: .2rem .5rem; }
+.limit { display: flex; align-items: center; gap: .6rem; }
+.limit span { flex: 1; }
+.limit b { min-width: 2ch; text-align: center; }
+.seg { display: flex; gap: .25rem; border: 1px solid var(--line); border-radius: 999px; padding: .25rem; flex: none; }
+.seg button { flex: 1; background: none; border: 0; border-radius: 999px; color: var(--muted); min-height: 40px; font-size: .95rem; padding: 0 .3rem; white-space: nowrap; }
+.seg button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+#sheet-pick { top: auto; inset-inline: 0; width: min(520px, 100%); margin-inline: auto; max-height: 85dvh; border: 1px solid var(--line); border-radius: 20px 20px 0 0; }
+.pick-range { display: grid; grid-template-columns: 2.5rem 1fr 5rem; gap: .4rem; align-items: center; margin-bottom: .4rem; }
+.pick-color { display: flex; align-items: center; gap: .6rem; background: transparent; color: var(--ink); border: 1px solid var(--line); border-radius: 14px; padding: .7rem .9rem; font-size: 1.05rem; text-align: start; }
+.pick-color small { margin-inline-start: auto; color: var(--muted); font-size: .85rem; }
+.pick-fix { display: flex; flex-direction: column; gap: .35rem; color: var(--muted); font-size: .95rem; }
+.dhikr { flex-direction: column; align-items: stretch; }
+.dhikr-text { font-size: 1.25rem; line-height: 2; white-space: pre-line; }
+.dhikr-src { color: var(--muted); font-size: .85rem; line-height: 1.7; }
+.dhikr-count { min-height: 52px; border-radius: 12px; border: 0; background: var(--ink); color: var(--paper); font-size: 1.15rem; font-weight: 700; touch-action: manipulation; user-select: none; }
+.dhikr.done { opacity: .55; }
+.dhikr.done .dhikr-count { background: transparent; color: var(--ink); border: 1px solid var(--line); }
+/* الشاشة الرئيسية بخمسة صفوف على الشاشات القصيرة */
+@media (max-height: 700px) { .home { justify-content: flex-start; padding-top: 3.5rem; gap: 1rem; } .row { padding-block: .75rem; } }

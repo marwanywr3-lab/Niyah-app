@@ -45,6 +45,7 @@
     const el = document.createElement('article');
     el.className = 'mushaf-page';
     el.dir = 'rtl';
+    el.dataset.page = data.page;
 
     const lines = document.createElement('div');
     lines.className = 'lines';
@@ -56,6 +57,7 @@
         g.className = 'g ' + (w.type || '');
         g.style.fontFamily = `"${w.font}", serif`;
         g.textContent = w.char || String.fromCodePoint(w.code);
+        if (w.verse_key) g.dataset.vk = w.verse_key;
         row.appendChild(g);
       }
       lines.appendChild(row);
@@ -120,6 +122,7 @@
       await Promise.all(datas.flatMap((d) => [...new Set(d.lines.flatMap((l) => l.words.map((w) => w.font)))].map(ensureFont)));
       host.replaceChildren(...datas.map(buildPage));
       fitLines(host);
+      document.dispatchEvent(new Event('nia:rendered'));
       // حركة قلب الصفحة: تُعاد تشغيلها في كل تنقل
       host.classList.remove('turn-next', 'turn-prev');
       void host.offsetWidth;
@@ -244,6 +247,7 @@
     if (id === 'sheet-marks') renderMarks();
     stagger(sheet);
     if (id === 'sheet-index') $('#search').focus();
+    document.dispatchEvent(new CustomEvent('nia:sheet', { detail: id }));
   }
   function closeSheets() {
     document.querySelectorAll('.sheet').forEach((s) => (s.hidden = true));
@@ -300,6 +304,10 @@
     $('#btn-prev').addEventListener('click', prev);
     $('#btn-home-index').addEventListener('click', () => openSheet('sheet-index'));
     $('#btn-home-marks').addEventListener('click', () => openSheet('sheet-marks'));
+    $('#btn-home-review').addEventListener('click', () => openSheet('sheet-review'));
+    $('#btn-home-adhkar').addEventListener('click', () => openSheet('sheet-adhkar'));
+    $('#menu-review').addEventListener('click', () => openSheet('sheet-review'));
+    $('#menu-adhkar').addEventListener('click', () => openSheet('sheet-adhkar'));
     $('#btn-marks').addEventListener('click', () => openSheet('sheet-marks'));
     $('#btn-bookmark').addEventListener('click', toggleMark);
     bindBurger('#burger-home');
@@ -346,11 +354,14 @@
 
     const hash = +location.hash.slice(1);
     if (hash) await showReader(hash); else showHome();
+    document.dispatchEvent(new Event('nia:ready'));
 
     if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
       navigator.serviceWorker.register('sw.js').catch(() => {});
     }
   }
 
-  init();
+  window.Nia = { $, ar, state, getPage, showReader, openSheet, closeSheets };
+  // بعد تحميل كل السكربتات
+  document.addEventListener('DOMContentLoaded', init);
 })();

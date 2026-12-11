@@ -48,6 +48,18 @@
           <span class="row-chev" aria-hidden="true">‹</span>
         </button>
       </li>
+      <li>
+        <button id="btn-home-review" class="row" type="button">
+          <span class="row-main">المراجعة</span>
+          <span class="row-chev" aria-hidden="true">‹</span>
+        </button>
+      </li>
+      <li>
+        <button id="btn-home-adhkar" class="row" type="button">
+          <span class="row-main">الأذكار</span>
+          <span class="row-chev" aria-hidden="true">‹</span>
+        </button>
+      </li>
     </ul>
   </section>
 
@@ -100,6 +112,8 @@
       <li><button id="menu-home" type="button"><span>الرئيسية</span><span class="num">‹</span></button></li>
       <li><button id="menu-index" type="button"><span>الفهرس</span><span class="num">‹</span></button></li>
       <li><button id="menu-marks" type="button"><span>المحفوظات</span><span class="num">‹</span></button></li>
+      <li><button id="menu-review" type="button"><span>المراجعة</span><span class="num">‹</span></button></li>
+      <li><button id="menu-adhkar" type="button"><span>الأذكار</span><span class="num">‹</span></button></li>
       <li><button id="menu-theme" type="button"><span>المظهر</span><span class="num" id="theme-label">فاتح</span></button></li>
     </ul>
   </section>
@@ -126,7 +140,42 @@
     <p id="no-marks" class="muted" hidden>لا توجد صفحات محفوظة بعد.</p>
   </section>
 
+  <section id="sheet-review" class="sheet" hidden aria-label="المراجعة">
+    <div class="sheet-head">
+      <h2>المراجعة</h2>
+      <button class="icon close" data-close type="button" aria-label="إغلاق" title="إغلاق">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+    <div id="review-body" class="body"></div>
+    <input id="import-file" type="file" accept=".json,application/json" hidden>
+  </section>
+
+  <section id="sheet-adhkar" class="sheet" hidden aria-label="الأذكار">
+    <div class="sheet-head">
+      <h2>الأذكار</h2>
+      <button class="icon close" data-close type="button" aria-label="إغلاق" title="إغلاق">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+    <div id="adhkar-tabs" class="seg"></div>
+    <div id="adhkar-body" class="body"></div>
+  </section>
+
+  <section id="sheet-pick" class="sheet" hidden aria-label="تحديد">
+    <div class="sheet-head">
+      <h2 id="pick-title">تحديد</h2>
+      <button class="icon close" data-close type="button" aria-label="إغلاق" title="إغلاق">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+    <div id="pick-body" class="body"></div>
+  </section>
+
   <div id="scrim" hidden></div>
   <script src="app.js" defer></script>
+  <script src="review-core.js" defer></script>
+  <script src="review.js" defer></script>
+  <script src="adhkar.js" defer></script>
 </body>
 </html>
