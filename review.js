@@ -150,6 +150,9 @@
         return b;
       })),
       pick.mode === 'range' ? el('div', {}, ayahSelect('from', 'من'), ayahSelect('to', 'إلى')) : '',
+      // From Uiverse.io by vinodjangid07 (quiet-turkey-100), MIT — الألوان من هوية نيّة
+      el('button', { type: 'button', className: 'share-btn', onclick: () => N.shareAyah(pick.vk, pick.page) },
+        el('span', { className: 'share-ico', innerHTML: $('#share-ico').innerHTML }), el('span', { textContent: 'مشاركة الآية' })),
       color('red', 'يومياً · ٢٠ مراجعة'),
       color('orange', 'يوم بعد يوم · ١٠ مراجعات'),
       color('green', 'علامة فقط'),

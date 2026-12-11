@@ -114,6 +114,7 @@
       <li><button id="menu-marks" type="button"><span>المحفوظات</span><span class="num">‹</span></button></li>
       <li><button id="menu-review" type="button"><span>المراجعة</span><span class="num">‹</span></button></li>
       <li><button id="menu-adhkar" type="button"><span>الأذكار</span><span class="num">‹</span></button></li>
+      <li><button id="menu-share" type="button"><span>شارك تجربتك</span><span class="num">‹</span></button></li>
       <li><button id="menu-theme" type="button"><span>المظهر</span><span class="num" id="theme-label">فاتح</span></button></li>
     </ul>
   </section>
@@ -172,10 +173,31 @@
     <div id="pick-body" class="body"></div>
   </section>
 
+  <section id="sheet-share" class="sheet" hidden aria-label="مشاركة">
+    <div class="sheet-head">
+      <h2 id="share-title">مشاركة</h2>
+      <button class="icon close" data-close type="button" aria-label="إغلاق" title="إغلاق">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+    <div class="body">
+      <img id="share-img" alt="معاينة صورة المشاركة" hidden>
+      <p id="share-text" class="muted"></p>
+      <button id="share-main" class="share-btn" type="button"><span class="share-ico" id="share-ico"><svg viewBox="0 0 448 512" aria-hidden="true"><path d="M352 224c53 0 96-43 96-96s-43-96-96-96s-96 43-96 96c0 4 .2 8 .7 11.9l-94.1 47C145.4 170.2 121.9 160 96 160c-53 0-96 43-96 96s43 96 96 96c25.9 0 49.4-10.2 66.6-26.9l94.1 47c-.5 3.9-.7 7.8-.7 11.9c0 53 43 96 96 96s96-43 96-96s-43-96-96-96c-25.9 0-49.4 10.2-66.6 26.9l-94.1-47c.5-3.9 .7-7.8 .7-11.9s-.2-8-.7-11.9l94.1-47C302.6 213.8 326.1 224 352 224z"/></svg></span><span>مشاركة</span></button>
+      <div class="two-btns">
+        <button id="share-ig" class="secondary" type="button">انستغرام</button>
+        <button id="share-tt" class="secondary" type="button">تيك توك</button>
+        <button id="share-x" class="secondary" type="button">X تويتر</button>
+      </div>
+      <p id="share-note" class="muted" role="status"></p>
+    </div>
+  </section>
+
   <div id="scrim" hidden></div>
   <script src="app.js" defer></script>
   <script src="review-core.js" defer></script>
   <script src="review.js" defer></script>
   <script src="adhkar.js" defer></script>
+  <script src="share.js" defer></script>
 </body>
 </html>

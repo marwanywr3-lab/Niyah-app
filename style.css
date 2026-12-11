@@ -399,3 +399,15 @@ body.immersive .bottombar { transform: translateY(160%); }
 .dhikr.done .dhikr-count { background: transparent; color: var(--ink); border: 1px solid var(--line); }
 /* الشاشة الرئيسية بخمسة صفوف على الشاشات القصيرة */
 @media (max-height: 700px) { .home { justify-content: flex-start; padding-top: 3.5rem; gap: 1rem; } .row { padding-block: .75rem; } }
+
+/* ---------- المشاركة ---------- */
+/* From Uiverse.io by vinodjangid07 (quiet-turkey-100), MIT — adapted: monochrome, full width */
+.share-btn { display: flex; align-items: stretch; min-height: 48px; padding: 0; overflow: hidden; border: 0; border-radius: 14px; background: var(--ink); color: var(--paper); font-weight: 700; box-shadow: 4px 4px 0 color-mix(in srgb, var(--ink) 18%, transparent); }
+.share-btn:active { transform: translate(2px, 2px); box-shadow: 2px 2px 0 color-mix(in srgb, var(--ink) 18%, transparent); }
+.share-btn:disabled { opacity: .5; }
+.share-ico { width: 48px; display: grid; place-items: center; background: color-mix(in srgb, var(--paper) 20%, transparent); }
+.share-ico svg { width: 16px; fill: currentColor; }
+.share-btn > span:last-child { flex: 1; align-self: center; }
+#share-img { width: 100%; max-height: 45dvh; object-fit: contain; border-radius: 12px; }
+#share-text { white-space: pre-line; text-align: center; }
+#sheet-share .secondary { padding-inline: .3rem; }

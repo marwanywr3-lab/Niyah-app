@@ -361,7 +361,7 @@
     }
   }
 
-  window.Nia = { $, ar, state, getPage, showReader, openSheet, closeSheets };
+  window.Nia = { $, ar, state, getPage, ensureFont, showReader, openSheet, closeSheets };
   // بعد تحميل كل السكربتات
   document.addEventListener('DOMContentLoaded', init);
 })();
