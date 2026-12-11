@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f5f5f5">
+  <meta name="description" content="نيّة — مصحف المدينة النبوية برواية حفص عن عاصم">
+  <title>نيّة</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/apple-touch-180.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- الشاشة الرئيسية -->
+  <section id="home" class="home" hidden>
+    <header class="home-top">
+      <!-- From Uiverse.io by Cevorob - https://uiverse.io/Cevorob/good-wolverine-51
+           MIT License, Copyright (c) Cevorob (Cevorob) -->
+      <label class="burger" for="burger-home" aria-label="القائمة">
+        <input type="checkbox" id="burger-home">
+        <span></span>
+        <span></span>
+        <span></span>
+      </label>
+    </header>
+    <div class="home-head">
+      <svg class="home-logo" viewBox="0 0 512 512" aria-hidden="true"><path fill="currentColor" d="M256 62C212 128 128 236 128 318a128 128 0 0 0 256 0C384 236 300 128 256 62Z"/></svg>
+      <h1 class="home-title">نيّة</h1>
+      <p class="home-sub">مصحف المدينة النبوية</p>
+    </div>
+    <ul class="menu" aria-label="القائمة الرئيسية">
+      <li>
+        <button id="btn-continue" class="row" type="button">
+          <span class="row-main">متابعة القراءة</span>
+          <span id="home-last" class="row-sub"></span>
+        </button>
+      </li>
+      <li>
+        <button id="btn-home-index" class="row" type="button">
+          <span class="row-main">الفهرس</span>
+          <span class="row-chev" aria-hidden="true">‹</span>
+        </button>
+      </li>
+      <li>
+        <button id="btn-home-marks" class="row" type="button">
+          <span class="row-main">المحفوظات</span>
+          <span class="row-chev" aria-hidden="true">‹</span>
+        </button>
+      </li>
+    </ul>
+  </section>
+
+  <!-- القارئ -->
+  <div id="reader" hidden>
+    <header class="top">
+      <label class="burger" for="burger-reader" aria-label="القائمة">
+        <input type="checkbox" id="burger-reader">
+        <span></span>
+        <span></span>
+        <span></span>
+      </label>
+      <div id="meta" class="meta" aria-live="polite"></div>
+      <div class="tools">
+        <button id="btn-bookmark" class="icon" type="button" aria-label="حفظ الصفحة" aria-pressed="false" title="حفظ الصفحة">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-6-4.5L6 21z"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <main id="stage" aria-live="polite">
+      <button class="zone zone-next" id="btn-next" type="button" aria-label="الصفحة التالية"></button>
+      <button class="zone zone-prev" id="btn-prev" type="button" aria-label="الصفحة السابقة"></button>
+      <div class="spread" id="spread"></div>
+      <div id="loader" class="loader" role="status" aria-label="جارٍ التحميل" hidden></div>
+      <p id="status" class="status" hidden></p>
+    </main>
+
+    <nav class="bottombar" aria-label="التنقل">
+      <label class="tab jump">
+        <span class="jump-wrap">
+          <input id="page-input" type="number" min="1" max="604" inputmode="numeric" aria-label="رقم الصفحة">
+          <span class="of">/ ٦٠٤</span>
+        </span>
+        <span class="jump-label">الصفحة</span>
+      </label>
+      <button id="btn-marks" class="tab" type="button">
+        <svg class="tab-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-6-4.5L6 21z"/></svg>
+        <span>المحفوظات</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- القائمة الجانبية -->
+  <section id="sheet-menu" class="sheet" hidden aria-label="القائمة">
+    <div class="sheet-head">
+      <h2>القائمة</h2>
+    </div>
+    <ul class="list">
+      <li><button id="menu-home" type="button"><span>الرئيسية</span><span class="num">‹</span></button></li>
+      <li><button id="menu-index" type="button"><span>الفهرس</span><span class="num">‹</span></button></li>
+      <li><button id="menu-marks" type="button"><span>المحفوظات</span><span class="num">‹</span></button></li>
+      <li><button id="menu-theme" type="button"><span>المظهر</span><span class="num" id="theme-label">فاتح</span></button></li>
+    </ul>
+  </section>
+
+  <section id="sheet-index" class="sheet" hidden aria-label="الفهرس">
+    <div class="sheet-head">
+      <h2>الفهرس</h2>
+      <button class="icon close" data-close type="button" aria-label="إغلاق" title="إغلاق">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+    <input id="search" type="search" placeholder="ابحث باسم السورة أو رقمها" aria-label="بحث">
+    <ol id="chapters" class="list"></ol>
+  </section>
+
+  <section id="sheet-marks" class="sheet" hidden aria-label="المحفوظات">
+    <div class="sheet-head">
+      <h2>المحفوظات</h2>
+      <button class="icon close" data-close type="button" aria-label="إغلاق" title="إغلاق">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+    <ol id="marks" class="list"></ol>
+    <p id="no-marks" class="muted" hidden>لا توجد صفحات محفوظة بعد.</p>
+  </section>
+
+  <div id="scrim" hidden></div>
+  <script src="app.js" defer></script>
+</body>
+</html>
