@@ -9,11 +9,11 @@
     phone: { name: 'جهازك (مجاني، بدون مفتاح)' },
     gemini: {
       name: 'Google Gemini', keys: 'https://aistudio.google.com/apikey',
-      models: [['gemini-3.1-flash-lite', 'Gemini 3.1 Flash-Lite (الأرخص)'], ['gemini-3.5-flash-lite', 'Gemini 3.5 Flash-Lite']],
+      models: [['gemini-3.1-flash-lite', 'Gemini 3.1 Flash-Lite — الأرخص'], ['gemini-3.5-flash-lite', 'Gemini 3.5 Flash-Lite']],
     },
     openai: {
       name: 'OpenAI', keys: 'https://platform.openai.com/api-keys',
-      models: [['gpt-4o-mini-transcribe', 'GPT-4o mini Transcribe (الأرخص، يتوقف ٢٦ فبراير ٢٠٢٧)'], ['gpt-transcribe', 'GPT Transcribe']],
+      models: [['gpt-4o-mini-transcribe', 'GPT-4o mini Transcribe — الأرخص، يتوقف ٢٦ فبراير ٢٠٢٧'], ['gpt-transcribe', 'GPT Transcribe']],
     },
   };
   // لا نرسل للنموذج نص الآيات، عشان ما «يصحّح» خطأ القارئ

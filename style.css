@@ -401,6 +401,7 @@ body.reciting .mushaf-page { width: min(100%, calc((100dvh - 15.75rem) / 1.5)); 
 @media not all and (min-width: 760px) and (min-height: 480px) {
   body.reciting .spread:not(.two) .mushaf-page { width: 100%; height: calc(100dvh - 15.25rem); }
 }
+#ai-body a { color: var(--ink); }
 .ai-field { display: flex; flex-direction: column; gap: .3rem; }
 .ai-field input { font: inherit; color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: 10px; min-height: 44px; padding: .2rem .6rem; }
 .rec-top .chip { min-height: 32px; }

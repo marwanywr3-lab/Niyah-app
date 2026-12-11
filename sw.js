@@ -1,5 +1,5 @@
 // نيّة — خدمة العمل بدون إنترنت
-const VERSION = 'nia-v21';
+const VERSION = 'nia-v22';
 const SHELL = [
   './',
   'index.html',
