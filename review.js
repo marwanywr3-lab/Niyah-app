@@ -136,6 +136,14 @@
     N.closeSheets();
   }
 
+  function shareChosen() {
+    const sel = chosen();
+    if (C.ord(sel.from) > C.ord(sel.to)) [sel.from, sel.to] = [sel.to, sel.from];
+    N.share({ ...sel, page: pick.page });
+  }
+
+  N.pageOf = pageOf;
+
   function renderPicker() {
     const [s, a] = pick.vk.split(':').map(Number);
     $('#pick-title').textContent = `${name(s)} · آية ${ar(a)}`;
@@ -151,8 +159,8 @@
       })),
       pick.mode === 'range' ? el('div', {}, ayahSelect('from', 'من'), ayahSelect('to', 'إلى')) : '',
       // From Uiverse.io by vinodjangid07 (quiet-turkey-100), MIT — الألوان من هوية نيّة
-      el('button', { type: 'button', className: 'share-btn', onclick: () => N.shareAyah(pick.vk, pick.page) },
-        el('span', { className: 'share-ico', innerHTML: $('#share-ico').innerHTML }), el('span', { textContent: 'مشاركة الآية' })),
+      el('button', { type: 'button', className: 'share-btn', onclick: shareChosen },
+        el('span', { className: 'share-ico', innerHTML: $('#share-ico').innerHTML }), el('span', { textContent: { one: 'مشاركة الآية', range: 'مشاركة الآيات', page: 'مشاركة الوجه' }[pick.mode] })),
       color('red', 'يومياً · ٢٠ مراجعة'),
       color('orange', 'يوم بعد يوم · ١٠ مراجعات'),
       color('green', 'علامة فقط'),
