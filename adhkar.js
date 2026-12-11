@@ -1,4 +1,4 @@
-// نيّة — الأذكار. النصوص كلها من data/adhkar.json (ولا تُكتب في الكود)
+// نيّة — الأذكار. المحتوى في data/adhkar.json و data/adhkar/ (مقصوص من كتاب حصن المسلم)
 (() => {
   const N = window.Nia;
   const { $, ar } = N;
@@ -27,9 +27,16 @@
   function card(item, section) {
     const id = `${section}:${item.id}`;
     const button = el('button', { type: 'button', className: 'dhikr-count' });
+    // النص والتخريج صور مقصوصة من الكتاب نفسه، بدون أي إعادة كتابة
+    const picture = (p, alt) => el('img', { src: p.src, width: p.w, height: p.h, alt, loading: 'lazy', className: 'dhikr-img' });
+    const takhrij = el('details', { className: 'dhikr-src', open: !!item.evening },
+      el('summary', { textContent: item.evening ? 'صيغة المساء والتخريج' : 'التخريج' }),
+      picture(item.takhrij, `حاشية حصن المسلم، صفحة ${ar(item.page)}`));
     const box = el('div', { className: 'card dhikr' },
-      el('p', { className: 'dhikr-text', textContent: item.text }),
-      item.takhrij && el('p', { className: 'dhikr-src', textContent: item.takhrij }),
+      picture(item.text, `ذكر من حصن المسلم، صفحة ${ar(item.page)}`),
+      item.evening && el('p', { className: 'dhikr-src', textContent: 'في المساء اقرأ الصيغة المذكورة في الحاشية.' }),
+      item.hint && el('p', { className: 'dhikr-src', textContent: item.hint }),
+      takhrij,
       button);
     const draw = () => {
       const n = counts().n[id] || 0;
@@ -60,7 +67,7 @@
     const items = data?.sections?.[tab] || [];
     $('#adhkar-body').replaceChildren(...(items.length
       ? [...items.map((i) => card(i, tab)), el('p', { className: 'dhikr-src', textContent: `المصدر: ${data.source}` })]
-      : [el('p', { className: 'muted', textContent: 'لم تُضف نصوص هذا القسم بعد. تُنقل من حصن المسلم مع التخريج.' })]));
+      : [el('p', { className: 'muted', textContent: 'تعذّر تحميل الأذكار.' })]));
   }
 
   document.addEventListener('nia:sheet', (e) => { if (e.detail === 'sheet-adhkar') render(); });

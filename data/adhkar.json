@@ -1,4 +1,995 @@
 {
-  "source": "",
-  "sections": { "morning": [], "evening": [], "sleep": [], "prayer": [] }
+ "source": "حصن المسلم من أذكار الكتاب والسنة، د. سعيد بن علي بن وهف القحطاني — طبعة رئاسة الشؤون الدينية بالمسجد الحرام والمسجد النبوي",
+ "sections": {
+  "morning": [
+   {
+    "id": "75",
+    "repeat": 1,
+    "page": 32,
+    "text": {
+     "src": "data/adhkar/75.webp",
+     "w": 900,
+     "h": 453
+    },
+    "takhrij": {
+     "src": "data/adhkar/75-t.webp",
+     "w": 900,
+     "h": 186
+    }
+   },
+   {
+    "id": "76",
+    "repeat": 3,
+    "page": 33,
+    "text": {
+     "src": "data/adhkar/76.webp",
+     "w": 900,
+     "h": 559
+    },
+    "takhrij": {
+     "src": "data/adhkar/76-t.webp",
+     "w": 900,
+     "h": 171
+    }
+   },
+   {
+    "id": "77",
+    "repeat": 1,
+    "page": 33,
+    "text": {
+     "src": "data/adhkar/77.webp",
+     "w": 900,
+     "h": 380
+    },
+    "takhrij": {
+     "src": "data/adhkar/77-t.webp",
+     "w": 900,
+     "h": 243
+    }
+   },
+   {
+    "id": "78",
+    "repeat": 1,
+    "page": 34,
+    "text": {
+     "src": "data/adhkar/78.webp",
+     "w": 900,
+     "h": 142
+    },
+    "takhrij": {
+     "src": "data/adhkar/78-t.webp",
+     "w": 900,
+     "h": 176
+    }
+   },
+   {
+    "id": "79",
+    "repeat": 1,
+    "page": 34,
+    "text": {
+     "src": "data/adhkar/79.webp",
+     "w": 900,
+     "h": 226
+    },
+    "takhrij": {
+     "src": "data/adhkar/79-t.webp",
+     "w": 900,
+     "h": 172
+    }
+   },
+   {
+    "id": "80",
+    "repeat": 4,
+    "page": 35,
+    "text": {
+     "src": "data/adhkar/80.webp",
+     "w": 900,
+     "h": 223
+    },
+    "takhrij": {
+     "src": "data/adhkar/80-t.webp",
+     "w": 900,
+     "h": 297
+    }
+   },
+   {
+    "id": "81",
+    "repeat": 1,
+    "page": 35,
+    "text": {
+     "src": "data/adhkar/81.webp",
+     "w": 900,
+     "h": 152
+    },
+    "takhrij": {
+     "src": "data/adhkar/81-t.webp",
+     "w": 900,
+     "h": 296
+    }
+   },
+   {
+    "id": "82",
+    "repeat": 3,
+    "page": 36,
+    "text": {
+     "src": "data/adhkar/82.webp",
+     "w": 900,
+     "h": 226
+    },
+    "takhrij": {
+     "src": "data/adhkar/82-t.webp",
+     "w": 900,
+     "h": 169
+    }
+   },
+   {
+    "id": "83",
+    "repeat": 7,
+    "page": 36,
+    "text": {
+     "src": "data/adhkar/83.webp",
+     "w": 900,
+     "h": 136
+    },
+    "takhrij": {
+     "src": "data/adhkar/83-t.webp",
+     "w": 900,
+     "h": 186
+    }
+   },
+   {
+    "id": "84",
+    "repeat": 1,
+    "page": 36,
+    "text": {
+     "src": "data/adhkar/84.webp",
+     "w": 900,
+     "h": 300
+    },
+    "takhrij": {
+     "src": "data/adhkar/84-t.webp",
+     "w": 900,
+     "h": 101
+    }
+   },
+   {
+    "id": "85",
+    "repeat": 1,
+    "page": 37,
+    "text": {
+     "src": "data/adhkar/85.webp",
+     "w": 900,
+     "h": 229
+    },
+    "takhrij": {
+     "src": "data/adhkar/85-t.webp",
+     "w": 900,
+     "h": 101
+    }
+   },
+   {
+    "id": "86",
+    "repeat": 3,
+    "page": 37,
+    "text": {
+     "src": "data/adhkar/86.webp",
+     "w": 900,
+     "h": 147
+    },
+    "takhrij": {
+     "src": "data/adhkar/86-t.webp",
+     "w": 900,
+     "h": 229
+    }
+   },
+   {
+    "id": "87",
+    "repeat": 3,
+    "page": 37,
+    "text": {
+     "src": "data/adhkar/87.webp",
+     "w": 900,
+     "h": 76
+    },
+    "takhrij": {
+     "src": "data/adhkar/87-t.webp",
+     "w": 900,
+     "h": 241
+    }
+   },
+   {
+    "id": "88",
+    "repeat": 1,
+    "page": 38,
+    "text": {
+     "src": "data/adhkar/88.webp",
+     "w": 900,
+     "h": 148
+    },
+    "takhrij": {
+     "src": "data/adhkar/88-t.webp",
+     "w": 900,
+     "h": 98
+    }
+   },
+   {
+    "id": "89",
+    "repeat": 1,
+    "page": 38,
+    "text": {
+     "src": "data/adhkar/89.webp",
+     "w": 900,
+     "h": 210
+    },
+    "takhrij": {
+     "src": "data/adhkar/89-t.webp",
+     "w": 900,
+     "h": 295
+    }
+   },
+   {
+    "id": "90",
+    "repeat": 1,
+    "page": 38,
+    "text": {
+     "src": "data/adhkar/90.webp",
+     "w": 900,
+     "h": 215
+    },
+    "takhrij": {
+     "src": "data/adhkar/90-t.webp",
+     "w": 900,
+     "h": 178
+    }
+   },
+   {
+    "id": "91",
+    "repeat": 100,
+    "page": 39,
+    "text": {
+     "src": "data/adhkar/91.webp",
+     "w": 900,
+     "h": 68
+    },
+    "takhrij": {
+     "src": "data/adhkar/91-t.webp",
+     "w": 900,
+     "h": 131
+    }
+   },
+   {
+    "id": "92",
+    "repeat": 10,
+    "page": 39,
+    "text": {
+     "src": "data/adhkar/92.webp",
+     "w": 900,
+     "h": 153
+    },
+    "takhrij": {
+     "src": "data/adhkar/92-t.webp",
+     "w": 900,
+     "h": 320
+    }
+   },
+   {
+    "id": "93",
+    "repeat": 100,
+    "page": 39,
+    "text": {
+     "src": "data/adhkar/93.webp",
+     "w": 900,
+     "h": 142
+    },
+    "takhrij": {
+     "src": "data/adhkar/93-t.webp",
+     "w": 900,
+     "h": 253
+    }
+   },
+   {
+    "id": "94",
+    "repeat": 3,
+    "page": 40,
+    "text": {
+     "src": "data/adhkar/94.webp",
+     "w": 900,
+     "h": 140
+    },
+    "takhrij": {
+     "src": "data/adhkar/94-t.webp",
+     "w": 900,
+     "h": 53
+    }
+   },
+   {
+    "id": "95",
+    "repeat": 1,
+    "page": 40,
+    "text": {
+     "src": "data/adhkar/95.webp",
+     "w": 900,
+     "h": 74
+    },
+    "takhrij": {
+     "src": "data/adhkar/95-t.webp",
+     "w": 900,
+     "h": 165
+    }
+   },
+   {
+    "id": "96",
+    "repeat": 100,
+    "page": 40,
+    "text": {
+     "src": "data/adhkar/96.webp",
+     "w": 900,
+     "h": 80
+    },
+    "takhrij": {
+     "src": "data/adhkar/96-t.webp",
+     "w": 900,
+     "h": 95
+    }
+   },
+   {
+    "id": "98",
+    "repeat": 10,
+    "page": 41,
+    "text": {
+     "src": "data/adhkar/98.webp",
+     "w": 900,
+     "h": 74
+    },
+    "takhrij": {
+     "src": "data/adhkar/98-t.webp",
+     "w": 900,
+     "h": 182
+    }
+   }
+  ],
+  "evening": [
+   {
+    "id": "75",
+    "repeat": 1,
+    "page": 32,
+    "text": {
+     "src": "data/adhkar/75.webp",
+     "w": 900,
+     "h": 453
+    },
+    "takhrij": {
+     "src": "data/adhkar/75-t.webp",
+     "w": 900,
+     "h": 186
+    }
+   },
+   {
+    "id": "76",
+    "repeat": 3,
+    "page": 33,
+    "text": {
+     "src": "data/adhkar/76.webp",
+     "w": 900,
+     "h": 559
+    },
+    "takhrij": {
+     "src": "data/adhkar/76-t.webp",
+     "w": 900,
+     "h": 171
+    }
+   },
+   {
+    "id": "77",
+    "repeat": 1,
+    "page": 33,
+    "text": {
+     "src": "data/adhkar/77.webp",
+     "w": 900,
+     "h": 380
+    },
+    "takhrij": {
+     "src": "data/adhkar/77-t.webp",
+     "w": 900,
+     "h": 243
+    },
+    "evening": true
+   },
+   {
+    "id": "78",
+    "repeat": 1,
+    "page": 34,
+    "text": {
+     "src": "data/adhkar/78.webp",
+     "w": 900,
+     "h": 142
+    },
+    "takhrij": {
+     "src": "data/adhkar/78-t.webp",
+     "w": 900,
+     "h": 176
+    },
+    "evening": true
+   },
+   {
+    "id": "79",
+    "repeat": 1,
+    "page": 34,
+    "text": {
+     "src": "data/adhkar/79.webp",
+     "w": 900,
+     "h": 226
+    },
+    "takhrij": {
+     "src": "data/adhkar/79-t.webp",
+     "w": 900,
+     "h": 172
+    }
+   },
+   {
+    "id": "80",
+    "repeat": 4,
+    "page": 35,
+    "text": {
+     "src": "data/adhkar/80.webp",
+     "w": 900,
+     "h": 223
+    },
+    "takhrij": {
+     "src": "data/adhkar/80-t.webp",
+     "w": 900,
+     "h": 297
+    },
+    "evening": true
+   },
+   {
+    "id": "81",
+    "repeat": 1,
+    "page": 35,
+    "text": {
+     "src": "data/adhkar/81.webp",
+     "w": 900,
+     "h": 152
+    },
+    "takhrij": {
+     "src": "data/adhkar/81-t.webp",
+     "w": 900,
+     "h": 296
+    },
+    "evening": true
+   },
+   {
+    "id": "82",
+    "repeat": 3,
+    "page": 36,
+    "text": {
+     "src": "data/adhkar/82.webp",
+     "w": 900,
+     "h": 226
+    },
+    "takhrij": {
+     "src": "data/adhkar/82-t.webp",
+     "w": 900,
+     "h": 169
+    }
+   },
+   {
+    "id": "83",
+    "repeat": 7,
+    "page": 36,
+    "text": {
+     "src": "data/adhkar/83.webp",
+     "w": 900,
+     "h": 136
+    },
+    "takhrij": {
+     "src": "data/adhkar/83-t.webp",
+     "w": 900,
+     "h": 186
+    }
+   },
+   {
+    "id": "84",
+    "repeat": 1,
+    "page": 36,
+    "text": {
+     "src": "data/adhkar/84.webp",
+     "w": 900,
+     "h": 300
+    },
+    "takhrij": {
+     "src": "data/adhkar/84-t.webp",
+     "w": 900,
+     "h": 101
+    }
+   },
+   {
+    "id": "85",
+    "repeat": 1,
+    "page": 37,
+    "text": {
+     "src": "data/adhkar/85.webp",
+     "w": 900,
+     "h": 229
+    },
+    "takhrij": {
+     "src": "data/adhkar/85-t.webp",
+     "w": 900,
+     "h": 101
+    }
+   },
+   {
+    "id": "86",
+    "repeat": 3,
+    "page": 37,
+    "text": {
+     "src": "data/adhkar/86.webp",
+     "w": 900,
+     "h": 147
+    },
+    "takhrij": {
+     "src": "data/adhkar/86-t.webp",
+     "w": 900,
+     "h": 229
+    }
+   },
+   {
+    "id": "87",
+    "repeat": 3,
+    "page": 37,
+    "text": {
+     "src": "data/adhkar/87.webp",
+     "w": 900,
+     "h": 76
+    },
+    "takhrij": {
+     "src": "data/adhkar/87-t.webp",
+     "w": 900,
+     "h": 241
+    }
+   },
+   {
+    "id": "88",
+    "repeat": 1,
+    "page": 38,
+    "text": {
+     "src": "data/adhkar/88.webp",
+     "w": 900,
+     "h": 148
+    },
+    "takhrij": {
+     "src": "data/adhkar/88-t.webp",
+     "w": 900,
+     "h": 98
+    }
+   },
+   {
+    "id": "89",
+    "repeat": 1,
+    "page": 38,
+    "text": {
+     "src": "data/adhkar/89.webp",
+     "w": 900,
+     "h": 210
+    },
+    "takhrij": {
+     "src": "data/adhkar/89-t.webp",
+     "w": 900,
+     "h": 295
+    },
+    "evening": true
+   },
+   {
+    "id": "90",
+    "repeat": 1,
+    "page": 38,
+    "text": {
+     "src": "data/adhkar/90.webp",
+     "w": 900,
+     "h": 215
+    },
+    "takhrij": {
+     "src": "data/adhkar/90-t.webp",
+     "w": 900,
+     "h": 178
+    },
+    "evening": true
+   },
+   {
+    "id": "91",
+    "repeat": 100,
+    "page": 39,
+    "text": {
+     "src": "data/adhkar/91.webp",
+     "w": 900,
+     "h": 68
+    },
+    "takhrij": {
+     "src": "data/adhkar/91-t.webp",
+     "w": 900,
+     "h": 131
+    }
+   },
+   {
+    "id": "92",
+    "repeat": 10,
+    "page": 39,
+    "text": {
+     "src": "data/adhkar/92.webp",
+     "w": 900,
+     "h": 153
+    },
+    "takhrij": {
+     "src": "data/adhkar/92-t.webp",
+     "w": 900,
+     "h": 320
+    }
+   },
+   {
+    "id": "96",
+    "repeat": 100,
+    "page": 40,
+    "text": {
+     "src": "data/adhkar/96.webp",
+     "w": 900,
+     "h": 80
+    },
+    "takhrij": {
+     "src": "data/adhkar/96-t.webp",
+     "w": 900,
+     "h": 95
+    }
+   },
+   {
+    "id": "97",
+    "repeat": 3,
+    "page": 41,
+    "text": {
+     "src": "data/adhkar/97.webp",
+     "w": 900,
+     "h": 73
+    },
+    "takhrij": {
+     "src": "data/adhkar/97-t.webp",
+     "w": 900,
+     "h": 222
+    }
+   },
+   {
+    "id": "98",
+    "repeat": 10,
+    "page": 41,
+    "text": {
+     "src": "data/adhkar/98.webp",
+     "w": 900,
+     "h": 74
+    },
+    "takhrij": {
+     "src": "data/adhkar/98-t.webp",
+     "w": 900,
+     "h": 182
+    }
+   }
+  ],
+  "sleep": [
+   {
+    "id": "s1",
+    "repeat": 3,
+    "page": 41,
+    "text": {
+     "src": "data/adhkar/s1.webp",
+     "w": 900,
+     "h": 775
+    },
+    "takhrij": {
+     "src": "data/adhkar/s1-t.webp",
+     "w": 900,
+     "h": 54
+    }
+   },
+   {
+    "id": "s2",
+    "repeat": 1,
+    "page": 42,
+    "text": {
+     "src": "data/adhkar/s2.webp",
+     "w": 900,
+     "h": 371
+    },
+    "takhrij": {
+     "src": "data/adhkar/s2-t.webp",
+     "w": 900,
+     "h": 126
+    }
+   },
+   {
+    "id": "s3",
+    "repeat": 1,
+    "page": 42,
+    "text": {
+     "src": "data/adhkar/s3.webp",
+     "w": 900,
+     "h": 519
+    },
+    "takhrij": {
+     "src": "data/adhkar/s3-t.webp",
+     "w": 900,
+     "h": 116
+    }
+   },
+   {
+    "id": "s4",
+    "repeat": 1,
+    "page": 43,
+    "text": {
+     "src": "data/adhkar/s4.webp",
+     "w": 900,
+     "h": 145
+    },
+    "takhrij": {
+     "src": "data/adhkar/s4-t.webp",
+     "w": 900,
+     "h": 286
+    }
+   },
+   {
+    "id": "s5",
+    "repeat": 1,
+    "page": 43,
+    "text": {
+     "src": "data/adhkar/s5.webp",
+     "w": 900,
+     "h": 148
+    },
+    "takhrij": {
+     "src": "data/adhkar/s5-t.webp",
+     "w": 900,
+     "h": 97
+    }
+   },
+   {
+    "id": "s6",
+    "repeat": 1,
+    "page": 44,
+    "text": {
+     "src": "data/adhkar/s6.webp",
+     "w": 900,
+     "h": 73
+    },
+    "takhrij": {
+     "src": "data/adhkar/s6-t.webp",
+     "w": 900,
+     "h": 177
+    }
+   },
+   {
+    "id": "s7",
+    "repeat": 1,
+    "page": 44,
+    "text": {
+     "src": "data/adhkar/s7.webp",
+     "w": 900,
+     "h": 75
+    },
+    "takhrij": {
+     "src": "data/adhkar/s7-t.webp",
+     "w": 900,
+     "h": 95
+    }
+   },
+   {
+    "id": "s8",
+    "repeat": 100,
+    "page": 44,
+    "text": {
+     "src": "data/adhkar/s8.webp",
+     "w": 900,
+     "h": 131
+    },
+    "takhrij": {
+     "src": "data/adhkar/s8-t.webp",
+     "w": 900,
+     "h": 127
+    }
+   },
+   {
+    "id": "s9",
+    "repeat": 1,
+    "page": 44,
+    "text": {
+     "src": "data/adhkar/s9.webp",
+     "w": 900,
+     "h": 386
+    },
+    "takhrij": {
+     "src": "data/adhkar/s9-t.webp",
+     "w": 900,
+     "h": 53
+    }
+   },
+   {
+    "id": "s10",
+    "repeat": 1,
+    "page": 45,
+    "text": {
+     "src": "data/adhkar/s10.webp",
+     "w": 900,
+     "h": 129
+    },
+    "takhrij": {
+     "src": "data/adhkar/s10-t.webp",
+     "w": 900,
+     "h": 53
+    }
+   },
+   {
+    "id": "s11",
+    "repeat": 1,
+    "page": 45,
+    "text": {
+     "src": "data/adhkar/s11.webp",
+     "w": 900,
+     "h": 243
+    },
+    "takhrij": {
+     "src": "data/adhkar/s11-t.webp",
+     "w": 900,
+     "h": 109
+    }
+   },
+   {
+    "id": "s12",
+    "repeat": 1,
+    "page": 45,
+    "text": {
+     "src": "data/adhkar/s12.webp",
+     "w": 900,
+     "h": 77
+    },
+    "takhrij": {
+     "src": "data/adhkar/s12-t.webp",
+     "w": 900,
+     "h": 107
+    }
+   },
+   {
+    "id": "s13",
+    "repeat": 1,
+    "page": 45,
+    "text": {
+     "src": "data/adhkar/s13.webp",
+     "w": 900,
+     "h": 224
+    },
+    "takhrij": {
+     "src": "data/adhkar/s13-t.webp",
+     "w": 900,
+     "h": 244
+    }
+   }
+  ],
+  "prayer": [
+   {
+    "id": "p1",
+    "repeat": 1,
+    "page": 28,
+    "text": {
+     "src": "data/adhkar/p1.webp",
+     "w": 900,
+     "h": 149
+    },
+    "takhrij": {
+     "src": "data/adhkar/p1-t.webp",
+     "w": 900,
+     "h": 53
+    }
+   },
+   {
+    "id": "p2",
+    "repeat": 1,
+    "page": 28,
+    "text": {
+     "src": "data/adhkar/p2.webp",
+     "w": 900,
+     "h": 222
+    },
+    "takhrij": {
+     "src": "data/adhkar/p2-t.webp",
+     "w": 900,
+     "h": 106
+    }
+   },
+   {
+    "id": "p3",
+    "repeat": 1,
+    "page": 28,
+    "text": {
+     "src": "data/adhkar/p3.webp",
+     "w": 900,
+     "h": 287
+    },
+    "takhrij": {
+     "src": "data/adhkar/p3-t.webp",
+     "w": 900,
+     "h": 53
+    }
+   },
+   {
+    "id": "p4",
+    "repeat": 33,
+    "page": 29,
+    "text": {
+     "src": "data/adhkar/p4.webp",
+     "w": 900,
+     "h": 147
+    },
+    "takhrij": {
+     "src": "data/adhkar/p4-t.webp",
+     "w": 900,
+     "h": 124
+    },
+    "hint": "العدّاد للتسبيح ٣٣، ثم التهليل مرة"
+   },
+   {
+    "id": "p5",
+    "repeat": 1,
+    "page": 29,
+    "text": {
+     "src": "data/adhkar/p5.webp",
+     "w": 900,
+     "h": 559
+    },
+    "takhrij": {
+     "src": "data/adhkar/p5-t.webp",
+     "w": 900,
+     "h": 165
+    }
+   },
+   {
+    "id": "p6",
+    "repeat": 1,
+    "page": 30,
+    "text": {
+     "src": "data/adhkar/p6.webp",
+     "w": 900,
+     "h": 386
+    },
+    "takhrij": {
+     "src": "data/adhkar/p6-t.webp",
+     "w": 900,
+     "h": 177
+    }
+   },
+   {
+    "id": "p7",
+    "repeat": 10,
+    "page": 30,
+    "text": {
+     "src": "data/adhkar/p7.webp",
+     "w": 900,
+     "h": 154
+    },
+    "takhrij": {
+     "src": "data/adhkar/p7-t.webp",
+     "w": 900,
+     "h": 108
+    }
+   },
+   {
+    "id": "p8",
+    "repeat": 1,
+    "page": 30,
+    "text": {
+     "src": "data/adhkar/p8.webp",
+     "w": 900,
+     "h": 149
+    },
+    "takhrij": {
+     "src": "data/adhkar/p8-t.webp",
+     "w": 900,
+     "h": 111
+    }
+   }
+  ]
+ }
 }

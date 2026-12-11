@@ -1,5 +1,5 @@
 // نيّة — خدمة العمل بدون إنترنت
-const VERSION = 'nia-v16';
+const VERSION = 'nia-v17';
 const SHELL = [
   './',
   'index.html',
@@ -23,7 +23,14 @@ const SHELL = [
 ];
 
 self.addEventListener('install', (e) => {
-  e.waitUntil(caches.open(VERSION).then((c) => c.addAll(SHELL.map((u) => new Request(u, { cache: 'reload' })))).then(() => self.skipWaiting()));
+  const fresh = (u) => new Request(u, { cache: 'reload' });
+  e.waitUntil(caches.open(VERSION).then(async (c) => {
+    await c.addAll(SHELL.map(fresh));
+    // صور الأذكار: تُحفظ كلها من أول تثبيت عشان تشتغل بدون نت
+    const { sections } = await (await c.match('data/adhkar.json')).json();
+    const imgs = Object.values(sections).flat().flatMap((i) => [i.text.src, i.takhrij.src]);
+    await c.addAll([...new Set(imgs)].map(fresh));
+  }).then(() => self.skipWaiting()));
 });
 
 self.addEventListener('activate', (e) => {
