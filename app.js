@@ -57,7 +57,7 @@
         g.className = 'g ' + (w.type || '');
         g.style.fontFamily = `"${w.font}", serif`;
         g.textContent = w.char || String.fromCodePoint(w.code);
-        if (w.verse_key) g.dataset.vk = w.verse_key;
+        if (w.verse_key) { g.dataset.vk = w.verse_key; g.dataset.pos = w.position; }
         row.appendChild(g);
       }
       lines.appendChild(row);

@@ -1,12 +1,12 @@
 // نيّة — خدمة العمل بدون إنترنت
-const VERSION = 'nia-v19';
+const VERSION = 'nia-v21';
 const SHELL = [
   './',
   'index.html',
   'style.css',
   'app.js',
   'review-core.js',
-  'review.js',
+  'review.js', 'recite-core.js', 'ai.js', 'recite.js',
   'adhkar.js',
   'share.js',
   'data/adhkar.json',

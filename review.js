@@ -61,7 +61,7 @@
       cancel();
       if (!e.isPrimary || e.button > 0) return;
       const g = wordAt(e.clientX, e.clientY);
-      if (!g) return;
+      if (!g || N.reciting?.()) return;
       start = { x: e.clientX, y: e.clientY };
       timer = setTimeout(() => {
         fired = true;
@@ -168,6 +168,7 @@
   }
 
   N.pageOf = pageOf;
+  N.choose = (range) => { pick = range; renderPicker(); N.openSheet('sheet-pick'); };
 
   function renderPicker() {
     $('#pick-title').textContent = label(pick);
@@ -178,6 +179,7 @@
       // From Uiverse.io by vinodjangid07 (quiet-turkey-100), MIT — الألوان من هوية نيّة
       el('button', { type: 'button', className: 'share-btn', onclick: shareChosen },
         el('span', { className: 'share-ico', innerHTML: $('#share-ico').innerHTML }), el('span', { textContent: pick.wholePage ? 'مشاركة الوجه' : pick.from === pick.to ? 'مشاركة الآية' : 'مشاركة الآيات' })),
+      el('button', { type: 'button', className: 'primary', textContent: 'تسميع بالذكاء الاصطناعي', onclick: () => { endSelect(); N.recite({ ...pick }); } }),
       color('red', 'يومياً · ٢٠ مراجعة'),
       color('orange', 'يوم بعد يوم · ١٠ مراجعات'),
       color('green', 'علامة فقط'),
