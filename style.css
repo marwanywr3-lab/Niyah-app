@@ -410,4 +410,8 @@ body.immersive .bottombar { transform: translateY(160%); }
 .share-btn > span:last-child { flex: 1; align-self: center; }
 #share-img { width: 100%; max-height: 45dvh; object-fit: contain; border-radius: 12px; }
 #share-text { white-space: pre-line; text-align: center; }
-#sheet-share .secondary { padding-inline: .3rem; }
+.socials { display: flex; justify-content: center; gap: 1rem; padding-block: .4rem; }
+.social { width: 56px; height: 56px; display: grid; place-items: center; background: transparent; color: var(--ink); border: 1px solid var(--line); border-radius: 50%; }
+.social svg { width: 24px; height: 24px; fill: currentColor; }
+.social:active { transform: scale(.94); }
+.social:disabled { opacity: .4; }
