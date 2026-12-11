@@ -1,5 +1,5 @@
 // نيّة — خدمة العمل بدون إنترنت
-const VERSION = 'nia-v22';
+const VERSION = 'nia-v23';
 const SHELL = [
   './',
   'index.html',
@@ -7,6 +7,7 @@ const SHELL = [
   'app.js',
   'review-core.js',
   'review.js', 'recite-core.js', 'ai.js', 'recite.js',
+  'media.js', 'prayer.js', 'vendor/adhan.umd.min.js',
   'adhkar.js',
   'share.js',
   'data/adhkar.json',
@@ -30,6 +31,8 @@ self.addEventListener('install', (e) => {
     const { sections } = await (await c.match('data/adhkar.json')).json();
     const imgs = Object.values(sections).flat().flatMap((i) => [i.text.src, i.takhrij.src]);
     await c.addAll([...new Set(imgs)].map(fresh));
+    // التفسير الميسر: ملف لكل سورة
+    await c.addAll(Array.from({ length: 114 }, (_, i) => fresh(`data/tafsir/${i + 1}.json`)));
   }).then(() => self.skipWaiting()));
 });
 

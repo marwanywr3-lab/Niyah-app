@@ -1,5 +1,5 @@
-@font-face { font-family: "Amiri UI"; src: url("fonts/ui/amiri-arabic-400-normal.woff2") format("woff2"); font-weight: 400; font-display: swap; }
-@font-face { font-family: "Amiri UI"; src: url("fonts/ui/amiri-arabic-700-normal.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "Amiri UI"; src: url("fonts/ui/amiri-arabic-400-normal.woff2") format("woff2"); unicode-range: U+0000-0027, U+002A-10FFFF; font-weight: 400; font-display: swap; }
+@font-face { font-family: "Amiri UI"; src: url("fonts/ui/amiri-arabic-700-normal.woff2") format("woff2"); unicode-range: U+0000-0027, U+002A-10FFFF; font-weight: 700; font-display: swap; }
 
 /* أبيض ورمادي فقط */
 :root {
@@ -388,7 +388,7 @@ body.immersive .bottombar { transform: translateY(160%); }
 .seg button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
 #sheet-pick { top: auto; inset-inline: 0; width: min(520px, 100%); margin-inline: auto; max-height: 85dvh; border: 1px solid var(--line); border-radius: 20px 20px 0 0; }
 .g.sel { background: rgba(127, 127, 127, .34); }
-body.selecting .bottombar, body.reciting .bottombar { visibility: hidden; }
+body.selecting .bottombar, body.reciting .bottombar, body.playing-mode .bottombar { visibility: hidden; }
 #recbar { position: fixed; inset-inline: .6rem; bottom: calc(.6rem + env(safe-area-inset-bottom)); width: min(500px, calc(100% - 1.2rem)); margin-inline: auto; z-index: 8; display: flex; flex-direction: column; gap: .35rem; padding: .6rem .8rem; background: var(--paper); border: 1px solid var(--line); border-radius: 16px; box-shadow: 0 8px 24px rgba(0, 0, 0, .18); }
 #recbar[hidden] { display: none; }
 .rec-top { display: flex; align-items: center; justify-content: space-between; gap: .5rem; }
@@ -442,3 +442,34 @@ body.reciting .mushaf-page { width: min(100%, calc((100dvh - 15.75rem) / 1.5)); 
 .social svg { width: 24px; height: 24px; fill: currentColor; }
 .social:active { transform: scale(.94); }
 .social:disabled { opacity: .4; }
+
+/* الاستماع والتفسير */
+.pick-acts { display: grid; grid-template-columns: repeat(3, 1fr); gap: .4rem; }
+.dock { position: fixed; inset-inline: .6rem; bottom: calc(.6rem + env(safe-area-inset-bottom)); width: min(500px, calc(100% - 1.2rem)); margin-inline: auto; z-index: 8; display: flex; flex-direction: column; gap: .4rem; padding: .6rem .8rem; background: var(--paper); border: 1px solid var(--line); border-radius: 16px; box-shadow: 0 8px 24px rgba(0, 0, 0, .18); }
+.dock[hidden] { display: none; }
+.pl-opts { display: grid; grid-template-columns: 1.4fr 1fr; gap: .4rem; }
+.pl-opts select { font: inherit; color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: 10px; min-height: 36px; padding: 0 .4rem; min-width: 0; }
+body.playing-mode main { padding-bottom: 12rem; }
+body.playing-mode .mushaf-page { width: min(100%, calc((100dvh - 16.25rem) / 1.5)); }
+@media not all and (min-width: 760px) and (min-height: 480px) {
+  body.playing-mode .spread:not(.two) .mushaf-page { width: 100%; height: calc(100dvh - 15.75rem); }
+}
+.g.playing { background: rgba(127, 127, 127, .24); }
+.tafsir-text { white-space: pre-line; line-height: 1.9; margin-top: 0; }
+
+/* الصلاة والقبلة */
+.pr-next { font-size: 1.5rem; font-weight: 700; text-align: center; margin: .2rem 0; }
+.pr-list { display: flex; flex-direction: column; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; flex-shrink: 0; }
+.pr-row { display: flex; justify-content: space-between; padding: .55rem .9rem; border-bottom: 1px solid var(--line); }
+.pr-row:last-child { border-bottom: 0; }
+.pr-row.on { background: var(--ink); color: var(--paper); }
+.pr-alert { display: flex; align-items: center; gap: .5rem; }
+.pr-alert input { width: 20px; height: 20px; accent-color: var(--ink); }
+#qibla-dial { width: 190px; height: 190px; flex-shrink: 0; margin-inline: auto; border: 2px solid var(--line); border-radius: 50%; position: relative; }
+#qibla-dial.on { border-color: #34965a; }
+#qibla-needle { position: absolute; inset: 0; transition: transform .2s linear; }
+#qibla-needle i { position: absolute; left: calc(50% - 2px); top: 34px; bottom: 50%; width: 4px; border-radius: 2px; background: var(--ink); }
+#qibla-needle span { position: absolute; left: 0; right: 0; top: 4px; text-align: center; font-size: 1.5rem; }
+#pr-toast { position: fixed; top: calc(.7rem + env(safe-area-inset-top)); inset-inline: .7rem; z-index: 30; display: flex; align-items: center; justify-content: space-between; gap: .6rem; padding: .7rem 1rem; background: var(--ink); color: var(--paper); border-radius: 14px; font-weight: 700; }
+#pr-toast[hidden] { display: none; }
+#pr-toast .chip { background: var(--paper); color: var(--ink); }

@@ -60,6 +60,12 @@
           <span class="row-chev" aria-hidden="true">‹</span>
         </button>
       </li>
+      <li>
+        <button id="btn-home-prayer" class="row" type="button">
+          <span class="row-main">الصلاة والقبلة</span>
+          <span class="row-chev" aria-hidden="true">‹</span>
+        </button>
+      </li>
     </ul>
   </section>
 
@@ -115,6 +121,7 @@
       <li><button id="menu-review" type="button"><span>المراجعة</span><span class="num">‹</span></button></li>
       <li><button id="menu-adhkar" type="button"><span>الأذكار</span><span class="num">‹</span></button></li>
       <li><button id="menu-share" type="button"><span>شارك تجربتك</span><span class="num">‹</span></button></li>
+      <li><button id="menu-prayer" type="button"><span>الصلاة والقبلة</span><span class="num">‹</span></button></li>
       <li><button id="menu-ai" type="button"><span>التسميع بالذكاء الاصطناعي</span><span class="num">‹</span></button></li>
       <li><button id="menu-theme" type="button"><span>المظهر</span><span class="num" id="theme-label">فاتح</span></button></li>
     </ul>
@@ -181,6 +188,44 @@
     <div id="ai-body" class="body"></div>
   </section>
 
+  <section id="sheet-tafsir" class="sheet" hidden aria-label="التفسير الميسر">
+    <div class="sheet-head">
+      <h2>التفسير الميسر</h2>
+      <button class="icon close" data-close type="button" aria-label="إغلاق" title="إغلاق">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+    <div id="tafsir-body" class="body"></div>
+  </section>
+
+  <section id="sheet-prayer" class="sheet" hidden aria-label="الصلاة والقبلة">
+    <div class="sheet-head">
+      <h2>الصلاة والقبلة</h2>
+      <button class="icon close" data-close type="button" aria-label="إغلاق" title="إغلاق">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+    <div id="prayer-body" class="body"></div>
+  </section>
+
+  <div id="player" class="dock" hidden>
+    <div class="rec-top">
+      <b id="pl-title" aria-live="polite"></b>
+      <button id="pl-close" class="chip" type="button" aria-label="إغلاق التلاوة">✕</button>
+    </div>
+    <div class="pl-opts">
+      <select id="pl-reciter" aria-label="القارئ"></select>
+      <select id="pl-repeat" aria-label="التكرار"></select>
+    </div>
+    <div class="rec-btns">
+      <button id="pl-prev" class="chip" type="button">السابقة</button>
+      <button id="pl-toggle" class="chip solid" type="button">إيقاف</button>
+      <button id="pl-next" class="chip" type="button">التالية</button>
+    </div>
+  </div>
+
+  <div id="pr-toast" role="alert" hidden><span></span><button class="chip" type="button">تمام</button></div>
+
   <div id="recbar" hidden>
     <div class="rec-top">
       <b id="rec-status" aria-live="polite"></b>
@@ -231,6 +276,9 @@
   <script src="review-core.js" defer></script>
   <script src="review.js" defer></script>
   <script src="recite-core.js" defer></script>
+  <script src="vendor/adhan.umd.min.js" defer></script>
+  <script src="media.js" defer></script>
+  <script src="prayer.js" defer></script>
   <script src="ai.js" defer></script>
   <script src="recite.js" defer></script>
   <script src="adhkar.js" defer></script>

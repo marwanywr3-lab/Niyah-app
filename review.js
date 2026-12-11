@@ -61,7 +61,7 @@
       cancel();
       if (!e.isPrimary || e.button > 0) return;
       const g = wordAt(e.clientX, e.clientY);
-      if (!g || N.reciting?.()) return;
+      if (!g || N.reciting?.() || N.playing?.()) return;
       start = { x: e.clientX, y: e.clientY };
       timer = setTimeout(() => {
         fired = true;
@@ -179,7 +179,10 @@
       // From Uiverse.io by vinodjangid07 (quiet-turkey-100), MIT — الألوان من هوية نيّة
       el('button', { type: 'button', className: 'share-btn', onclick: shareChosen },
         el('span', { className: 'share-ico', innerHTML: $('#share-ico').innerHTML }), el('span', { textContent: pick.wholePage ? 'مشاركة الوجه' : pick.from === pick.to ? 'مشاركة الآية' : 'مشاركة الآيات' })),
-      el('button', { type: 'button', className: 'primary', textContent: 'تسميع بالذكاء الاصطناعي', onclick: () => { endSelect(); N.recite({ ...pick }); } }),
+      el('div', { className: 'pick-acts' },
+        el('button', { type: 'button', id: 'pick-listen', className: 'secondary', textContent: 'استماع', onclick: () => { endSelect(); N.listen({ ...pick }); } }),
+        el('button', { type: 'button', id: 'pick-tafsir', className: 'secondary', textContent: 'تفسير', onclick: () => { endSelect(); N.tafsir({ ...pick }); } }),
+        el('button', { type: 'button', className: 'primary', textContent: 'تسميع', onclick: () => { endSelect(); N.recite({ ...pick }); } })),
       color('red', 'يومياً · ٢٠ مراجعة'),
       color('orange', 'يوم بعد يوم · ١٠ مراجعات'),
       color('green', 'علامة فقط'),
