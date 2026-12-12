@@ -63,6 +63,10 @@
       lines.appendChild(row);
     }
     el.appendChild(lines);
+    const no = document.createElement('div');
+    no.className = 'page-no';
+    no.textContent = ar(data.page);
+    el.appendChild(no);
     return el;
   }
 
